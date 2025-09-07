@@ -4,19 +4,22 @@ on:
   push:
     branches:
       - main
+    paths:
+      - 'index.html'   # Only trigger when index.html changes
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
 
     steps:
-      # Step 1: Checkout the repository
+      # Checkout repository
       - name: Checkout Repository
         uses: actions/checkout@v3
 
-      # Step 3: Deploy to GitHub Pages
+      # Deploy index.html to gh-pages branch
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v7
         with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
+          github_token: ${{ github.token }}   # No manual secrets needed
           publish_dir: .
           publish_branch: gh-pages
